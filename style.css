@@ -435,10 +435,15 @@ footer {
 }
 
 /* លាក់របារ និងផ្ទាំងសញ្ញារបស់ Google Translate */
-.goog-te-banner-frame.skiptranslate {
+.goog-te-banner-frame.skiptranslate,
+.goog-te-banner-frame,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.VIpgJd-Zvi9od-aZ2wEe-wOHMyf,
+.skiptranslate > iframe {
     display: none !important;
 }
-body {
+html, body {
     top: 0px !important;
 }
 .goog-tooltip {
@@ -447,37 +452,4 @@ body {
 .goog-text-highlight {
     background-color: transparent !important;
     box-shadow: none !important;
-}
-
-/* រចនាបថសម្រាប់អេក្រង់ទូរស័ព្ទដៃ (Responsive Design) */
-@media (max-width: 768px) {
-    header {
-        padding-top: 60px; /* ទម្លាក់អក្សរចុះក្រោមបន្តិចពេលបើកលើទូរស័ព្ទ */
-    }
-    .lang-switcher {
-        top: 15px;
-        right: 15px;
-    }
-    nav {
-        flex-direction: column; /* តម្រៀបម៉ឺនុយជាជួរឈរវិញ */
-        gap: 10px;
-    }
-    nav a {
-        margin: 5px 10px;
-        display: inline-block;
-    }
-    .search-container {
-        margin-left: 0;
-        margin-top: 10px;
-        width: 100%;
-        justify-content: center;
-    }
-    
-    /* ធ្វើឱ្យកាតទំនិញបង្ហាញពេញទំហំអេក្រង់ទូរស័ព្ទផងដែរ */
-    .product-card, .review-card {
-        width: 100%;
-    }
-    .slide img {
-        height: 250px; /* បង្រួញកម្ពស់រូបភាពពេលមើលលើទូរស័ព្ទ */
-    }
 }
