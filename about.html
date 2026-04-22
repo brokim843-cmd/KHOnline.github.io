@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>អំពីយើង - ផ្សារអនឡាញទំនើប</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <!-- ប៊ូតុងប្តូរភាសា -->
+        <div class="lang-switcher">
+            <select class="lang-select" onchange="changeLanguage(this.value)">
+                <option value="km">🇰🇭 ខ្មែរ</option>
+                <option value="en">🇬🇧 English</option>
+                <option value="zh-CN">🇨🇳 中文</option>
+                <option value="vi">🇻🇳 Tiếng Việt</option>
+            </select>
+        </div>
+        <h1>ផ្សារអនឡាញទំនើប</h1>
+        <p>កន្លែងដែលមានលក់ទំនិញគ្រប់ប្រភេទក្នុងតម្លៃសមរម្យ</p>
+    </header>
+
+    <nav>
+        <a href="index.html">🏠 ទំព័រដើម</a>
+        <a href="cars.html">🚗 ឡាន</a>
+        <a href="motorcycles.html">🏍️ ម៉ូតូ</a>
+        <a href="phones.html">📱 ទូរស័ព្ទ</a>
+        <a href="accessories.html">⌚ សម្ភារៈផ្សេងៗ</a>
+        <a href="about.html" class="active">ℹ️ អំពីយើង</a>
+        <a href="cart.html">🛒 កន្ត្រកទំនិញ <span id="cartCount" class="cart-badge">0</span></a>
+    </nav>
+
+    <div class="container">
+        <h2>អំពីយើង</h2>
+        <div class="about-container">
+            <h3 style="color: #1e3a8a;">សូមស្វាគមន៍មកកាន់ ផ្សារអនឡាញទំនើប</h3>
+            <p>យើងខ្ញុំគឺជាគេហទំព័រលក់ទំនិញអនឡាញឈានមុខគេ ដែលផ្តល់ជូននូវទំនិញមានគុណភាពខ្ពស់ តម្លៃសមរម្យ និងទំនុកចិត្ត ១០០% ដល់អតិថិជនទាំងអស់។</p>
+            <p>បេសកកម្មរបស់យើងគឺ ជួយសម្រួលដល់ការទិញទំនិញរបស់អតិថិជនឱ្យកាន់តែងាយស្រួល ចំណេញពេលវេលា ជាមួយនឹងសេវាកម្មដឹកជញ្ជូនដល់ទីកន្លែងយ៉ាងរហ័សទាន់ចិត្ត។</p>
+            <p><strong>ទំនាក់ទំនងលេខទូរស័ព្ទ៖</strong> 012 345 678 / 098 765 432</p>
+            <p><strong>អ៊ីមែល៖</strong> info@onlinemarket.com</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 ផ្សារអនឡាញទំនើប. រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+    </footer>
+
+    <!-- កូដកន្ត្រកទំនិញ (ដើម្បីបង្ហាញចំនួននៅលើម៉ឺនុយ) -->
+    <script src="cart.js"></script>
+
+    <!-- កូដប្តូរភាសាដោយស្វ័យប្រវត្តិ -->
+    <script src="lang.js"></script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+@import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap');
+
+/* កូដ CSS សម្រាប់តុបតែងគេហទំព័រ */
+body {
+    font-family: 'Kantumruy Pro', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8fafc;
+    color: #1e293b;
+}
+header {
+    position: relative;
+    background: linear-gradient(135deg, #0f172a, #3b82f6);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.lang-switcher {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+.lang-switcher select {
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    backdrop-filter: blur(5px);
+}
+.lang-switcher select option {
+    color: #1e293b;
+}
+nav {
+    background-color: #ffffff;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+nav a {
+    color: #475569;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: color 0.3s, transform 0.3s;
+}
+nav a:hover {
+    color: #3b82f6;
+    transform: translateY(-2px);
+}
+nav a.active {
+    color: #3b82f6;
+    border-bottom: 3px solid #3b82f6;
+    padding-bottom: 5px;
+}
+.search-container {
+    display: flex;
+    margin-left: 20px;
+}
+.search-container input {
+    padding: 10px 15px;
+    font-size: 15px;
+    border: 2px solid #e2e8f0;
+    border-right: none;
+    border-radius: 25px 0 0 25px;
+    outline: none;
+    font-family: inherit;
+}
+.search-container button {
+    padding: 10px 20px;
+    background: linear-gradient(to right, #3b82f6, #2563eb);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 0 25px 25px 0;
+    cursor: pointer;
+}
+.search-container button:hover {
+    background: linear-gradient(to right, #2563eb, #1d4ed8);
+}
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+h2 {
+    color: #333;
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 10px;
+}
+.product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-around;
+}
+.product-card {
+    background-color: white;
+    border: none;
+    border-radius: 16px;
+    width: 30%;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+.price {
+    color: #ef4444;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+.buy-btn {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 25px;
+    cursor: pointer;
+    width: 100%;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.buy-btn:hover {
+    background: linear-gradient(135deg, #059669, #047857);
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+}
+footer {
+    background-color: #1f2937;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+.no-result {
+    text-align: center;
+    font-size: 18px;
+    color: #dc2626;
+    margin-top: 30px;
+}
+
+/* រចនាបថសម្រាប់ទំព័រលម្អិតទំនិញ */
+.product-detail-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.product-image-container {
+    flex: 1;
+    min-width: 300px;
+}
+.product-image-container img {
+    width: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+}
+.product-info-container {
+    flex: 1;
+    min-width: 300px;
+}
+.product-info-container h2 {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-top: 0;
+    color: #1e3a8a;
+}
+.product-description {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 20px;
+}
+.product-specs {
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+.product-specs li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* រចនាបថសម្រាប់ចំនួនក្នុងកន្ត្រក */
+.cart-badge {
+    background-color: #dc2626;
+    color: white;
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 14px;
+    margin-left: 5px;
+    font-weight: bold;
+}
+
+/* រចនាបថសម្រាប់ទំព័រកន្ត្រកទំនិញ */
+.cart-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+.cart-table th, .cart-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+.cart-table th {
+    background-color: #f8f9fa;
+    color: #333;
+}
+.cart-total {
+    text-align: right;
+    font-size: 24px;
+    font-weight: bold;
+    color: #dc2626;
+}
+.checkout-btn {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    float: right;
+    margin-top: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.checkout-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+}
+.clear-cart-btn {
+    background: linear-gradient(135deg, #f87171, #ef4444);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.clear-cart-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+}
+
+.remove-item-btn {
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.remove-item-btn:hover {
+    background-color: #b91c1c;
+}
+
+/* រចនាបថសម្រាប់ Toast Notification */
+.toast-notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #16a34a; /* ពណ៌បៃតង */
+    color: white;
+    padding: 15px 25px;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    font-size: 16px;
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s, transform 0.3s;
+}
+.toast-notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* រចនាបថសម្រាប់ Image Slider */
+.slider-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.slider-wrapper {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: 100%;
+}
+.slide {
+    min-width: 100%;
+    position: relative;
+}
+.slide img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+}
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 24px;
+    border-radius: 50%;
+}
+.slider-btn:hover { background-color: rgba(0, 0, 0, 0.8); }
+.slider-btn.prev { left: 10px; }
+.slider-btn.next { right: 10px; }
+
+/* រចនាបថសម្រាប់ប៊ូតុងសំឡេង (Mute Button) */
+.mute-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    z-index: 10;
+    transition: background-color 0.3s;
+}
+.mute-btn:hover { background-color: rgba(0, 0, 0, 0.9); }
+
+/* រចនាបថសម្រាប់ផ្នែកវាយតម្លៃពីអតិថិជន */
+.reviews-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+.review-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 30%;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    text-align: left;
+}
+.review-card .stars {
+    color: #fbbf24;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+.review-card p {
+    font-style: italic;
+    color: #555;
+    line-height: 1.6;
+}
+.review-card h4 {
+    margin-top: 15px;
+    color: #1e3a8a;
+    text-align: right;
+}
+
+/* រចនាបថសម្រាប់ទំព័រអំពីយើង */
+.about-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    line-height: 1.8;
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+/* រចនាបថសម្រាប់ផែនទីទីតាំងហាង */
+.location-container {
+    margin-top: 40px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.map-responsive iframe {
+    width: 100%;
+    height: 350px;
+    border: none;
+    border-radius: 8px;
+}
+
+/* លាក់របារ និងផ្ទាំងសញ្ញារបស់ Google Translate */
+.goog-te-banner-frame.skiptranslate {
+    display: none !important;
+}
+body {
+    top: 0px !important;
+}
+.goog-tooltip {
+    display: none !important;
+}
+.goog-text-highlight {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* រចនាបថសម្រាប់អេក្រង់ទូរស័ព្ទដៃ (Responsive Design) */
+@media (max-width: 768px) {
+    header {
+        padding-top: 60px; /* ទម្លាក់អក្សរចុះក្រោមបន្តិចពេលបើកលើទូរស័ព្ទ */
+    }
+    .lang-switcher {
+        top: 15px;
+        right: 15px;
+    }
+    nav {
+        flex-direction: column; /* តម្រៀបម៉ឺនុយជាជួរឈរវិញ */
+        gap: 10px;
+    }
+    nav a {
+        margin: 5px 10px;
+        display: inline-block;
+    }
+    .search-container {
+        margin-left: 0;
+        margin-top: 10px;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    /* ធ្វើឱ្យកាតទំនិញបង្ហាញពេញទំហំអេក្រង់ទូរស័ព្ទផងដែរ */
+    .product-card, .review-card {
+        width: 100%;
+    }
+    .slide img {
+        height: 250px; /* បង្រួញកម្ពស់រូបភាពពេលមើលលើទូរស័ព្ទ */
+    }
+}

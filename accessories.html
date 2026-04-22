@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>សម្ភារៈផ្សេងៗ - ផ្សារអនឡាញទំនើប</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <!-- ប៊ូតុងប្តូរភាសា -->
+        <div class="lang-switcher">
+            <select class="lang-select" onchange="changeLanguage(this.value)">
+                <option value="km">🇰🇭 ខ្មែរ</option>
+                <option value="en">🇬🇧 English</option>
+                <option value="zh-CN">🇨🇳 中文</option>
+                <option value="vi">🇻🇳 Tiếng Việt</option>
+            </select>
+        </div>
+        <h1>ផ្សារអនឡាញទំនើប</h1>
+        <p>កន្លែងដែលមានលក់ទំនិញគ្រប់ប្រភេទក្នុងតម្លៃសមរម្យ</p>
+    </header>
+
+    <nav>
+        <a href="index.html">🏠 ទំព័រដើម</a>
+        <a href="cars.html">🚗 ឡាន</a>
+        <a href="motorcycles.html">🏍️ ម៉ូតូ</a>
+        <a href="phones.html">📱 ទូរស័ព្ទ</a>
+        <a href="accessories.html" class="active">⌚ សម្ភារៈផ្សេងៗ</a>
+        <a href="about.html">ℹ️ អំពីយើង</a>
+        <a href="cart.html">🛒 កន្ត្រកទំនិញ <span id="cartCount" class="cart-badge">0</span></a>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="🔍 ស្វែងរកទំនិញ..." onkeyup="searchProducts()">
+            <button type="button" onclick="searchProducts()">ស្វែងរក</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>បញ្ជីសម្ភារៈផ្សេងៗ</h2>
+        
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Apple Watch Ultra">
+                <h3>Apple Watch Ultra</h3>
+                <p>នាឡិកាឆ្លាតវៃសម្រាប់អ្នកចូលចិត្តកីឡា និងតាមដានសុខភាព។</p>
+                <div class="price">$799</div>
+                <button class="buy-btn" onclick="addToCart('Apple Watch Ultra', 799)">🛒 បញ្ជាទិញឥឡូវនេះ</button>
+            </div>
+        </div>
+        
+        <!-- សារនៅពេលរកមិនឃើញទំនិញ -->
+        <p id="noResultMessage" class="no-result" style="display: none;">មិនមានទំនិញដែលអ្នកស្វែងរកទេ</p>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 ផ្សារអនឡាញទំនើប. រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+    </footer>
+
+    <!-- កូដ JavaScript សម្រាប់ស្វែងរកទំនិញ -->
+    <script>
+        function searchProducts() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let productCards = document.querySelectorAll('.product-card');
+            let hasResult = false;
+            let noResultMessage = document.getElementById('noResultMessage');
+
+            productCards.forEach(card => {
+                let productName = card.querySelector('h3').textContent.toLowerCase();
+                
+                if (productName.includes(input)) {
+                    card.style.display = "";
+                    hasResult = true; 
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            if (hasResult) {
+                noResultMessage.style.display = "none";
+            } else {
+                noResultMessage.style.display = "block";
+            }
+        }
+    </script>
+    <script src="cart.js"></script>
+
+    <!-- កូដប្តូរភាសាដោយស្វ័យប្រវត្តិ -->
+    <script src="lang.js"></script>
+</body>
+</html>

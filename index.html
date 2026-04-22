@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ផ្សារអនឡាញ - លក់ឡាន ម៉ូតូ និងទូរស័ព្ទ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ផ្នែកខាងលើនៃគេហទំព័រ (Header) -->
+    <header>
+        <!-- ប៊ូតុងប្តូរភាសា -->
+        <div class="lang-switcher">
+            <select class="lang-select" onchange="changeLanguage(this.value)">
+                <option value="km">🇰🇭 ខ្មែរ</option>
+                <option value="en">🇬🇧 English</option>
+                <option value="zh-CN">🇨🇳 中文</option>
+                <option value="vi">🇻🇳 Tiếng Việt</option>
+            </select>
+        </div>
+        <h1>ផ្សារអនឡាញទំនើប</h1>
+        <p>កន្លែងដែលមានលក់ទំនិញគ្រប់ប្រភេទក្នុងតម្លៃសមរម្យ</p>
+    </header>
+
+    <!-- ម៉ឺនុយសម្រាប់ផ្លាស់ប្តូរទំព័រ (Navigation) -->
+    <nav>
+        <a href="index.html" class="active">🏠 ទំព័រដើម</a>
+        <a href="cars.html">🚗 ឡាន</a>
+        <a href="motorcycles.html">🏍️ ម៉ូតូ</a>
+        <a href="phones.html">📱 ទូរស័ព្ទ</a>
+        <a href="accessories.html">⌚ សម្ភារៈផ្សេងៗ</a>
+        <a href="about.html">ℹ️ អំពីយើង</a>
+        <a href="cart.html">🛒 កន្ត្រកទំនិញ <span id="cartCount" class="cart-badge">0</span></a>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="🔍 ស្វែងរកទំនិញ..." onkeyup="searchProducts()">
+            <button type="button" onclick="searchProducts()">ស្វែងរក</button>
+        </div>
+    </nav>
+
+    <!-- ផ្ទាំងរំកិលរូបភាព (Image Slider) -->
+    <div class="slider-container">
+        <div class="slider-wrapper" id="sliderWrapper">
+            <!-- រូបភាពទី១ -->
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="ឡានទំនើប">
+            </div>
+            <!-- រូបភាពទី២ -->
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="ម៉ូតូធំ">
+            </div>
+            <!-- រូបភាពទី៣ -->
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="ទូរស័ព្ទទំនើប">
+            </div>
+        </div>
+        <!-- ប៊ូតុងបញ្ជាឆ្វេង និងស្តាំ -->
+        <button class="slider-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+        <button class="slider-btn next" onclick="moveSlide(1)">&#10095;</button>
+        
+        <!-- សំឡេង Background និងប៊ូតុង Mute -->
+        <audio id="bgMusic" loop>
+            <source src="MP3.mp3" type="audio/mpeg">
+        </audio>
+        <button id="muteBtn" class="mute-btn" onclick="toggleMute()">🔇 បើកសំឡេង</button>
+    </div>
+
+    <!-- ផ្នែកបង្ហាញទំនិញ (Main Content) -->
+    <div class="container">
+        <h2>ទំនិញលេចធ្លោប្រចាំសប្តាហ៍</h2>
+        
+        <div class="product-grid">
+            
+            <!-- ទំនិញទី១: ឡាន -->
+            <div class="product-card">
+                <!-- រុំអត្ថបទនិងរូបភាពដោយ <a> ដើម្បីឱ្យវាអាចចុចបាន -->
+                <a href="product-detail.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://images.unsplash.com/photo-1503376712351-443ab2bc5fc4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="ឡានទំនើប">
+                    <h3>Ford Raptor 2024</h3>
+                </a>
+                <p>ឡានស្ព័រម៉ូដែលថ្មី សាកសមសម្រាប់ការធ្វើដំណើរផ្លូវឆ្ងាយ។</p>
+                <div class="price">$55,000</div>
+                <button class="buy-btn" onclick="addToCart('Ford Raptor 2024', 55000)">🛒 បញ្ជាទិញឥឡូវនេះ</button>
+            </div>
+
+            <!-- ទំនិញទី២: ម៉ូតូ -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="ម៉ូតូធំ">
+                <h3>Honda CBR 1000RR</h3>
+                <p>ម៉ូតូធំល្បឿនលឿន កម្លាំងម៉ាស៊ីនខ្លាំង ស៊ីសាំងតិច។</p>
+                <div class="price">$18,500</div>
+                <button class="buy-btn" onclick="addToCart('Honda CBR 1000RR', 18500)">🛒 បញ្ជាទិញឥឡូវនេះ</button>
+            </div>
+
+            <!-- ទំនិញទី៣: ទូរស័ព្ទ -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="ទូរស័ព្ទដៃ">
+                <h3>iPhone 15 Pro Max</h3>
+                <p>ទូរស័ព្ទម៉ូដែលចុងក្រោយ កាមេរ៉ាច្បាស់ ថាមពលថ្មខ្លាំង។</p>
+                <div class="price">$1,199</div>
+                <button class="buy-btn" onclick="addToCart('iPhone 15 Pro Max', 1199)">🛒 បញ្ជាទិញឥឡូវនេះ</button>
+            </div>
+
+        </div>
+        
+        <!-- សារនៅពេលរកមិនឃើញទំនិញ -->
+        <p id="noResultMessage" class="no-result" style="display: none;">មិនមានទំនិញដែលអ្នកស្វែងរកទេ</p>
+    </div>
+
+    <!-- ផ្នែកវាយតម្លៃពីអតិថិជន (Customer Reviews) -->
+    <div class="container">
+        <h2>វាយតម្លៃពីអតិថិជន</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"ទំនិញមានគុណភាពល្អមែនទែន ដឹកជញ្ជូនលឿនទាន់ចិត្ត។ ខ្ញុំពិតជាពេញចិត្តណាស់!"</p>
+                <h4>- សុខ ដារ៉ា</h4>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"សេវាកម្មល្អ តម្លៃសមរម្យជាងទីផ្សារ និងមានទំនុកចិត្តខ្ពស់។ នឹងបន្តគាំទ្រនៅពេលក្រោយទៀត។"</p>
+                <h4>- ចាន់ ធីតា</h4>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐</div>
+                <p>"ឡានស្អាតដូចក្នុងរូប ដំណើរការល្អ គ្រាន់តែរង់ចាំឯកសារយូរបន្តិច។ សរុបមកគឺល្អ និងពេញចិត្ត!"</p>
+                <h4>- មករា វីរៈ</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- ផ្នែកខាងក្រោម (Footer) -->
+    <footer>
+        <p>&copy; 2024 ផ្សារអនឡាញទំនើប. រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+    </footer>
+
+    <!-- កូដ JavaScript សម្រាប់ស្វែងរកទំនិញ -->
+    <script>
+        function searchProducts() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let productCards = document.querySelectorAll('.product-card');
+            let hasResult = false;
+            let noResultMessage = document.getElementById('noResultMessage');
+
+            productCards.forEach(card => {
+                let productName = card.querySelector('h3').textContent.toLowerCase();
+                
+                if (productName.includes(input)) {
+                    card.style.display = "";
+                    hasResult = true; // សម្គាល់ថារកឃើញយ៉ាងហោចណាស់មួយ
+                } else {
+                    card.style.display = "none";
+                }
+            });
+            
+            // បង្ហាញ ឬ លាក់សាររកមិនឃើញ
+            if (hasResult) {
+                noResultMessage.style.display = "none";
+            } else {
+                noResultMessage.style.display = "block";
+            }
+        }
+    </script>
+
+    <!-- កូដ JavaScript សម្រាប់ប៊ូតុងសំឡេង -->
+    <script>
+        function toggleMute() {
+            let audio = document.getElementById('bgMusic');
+            let muteBtn = document.getElementById('muteBtn');
+            
+            if (audio.paused) {
+                audio.play();
+                muteBtn.innerHTML = "🔊 បិទសំឡេង";
+            } else {
+                audio.pause();
+                muteBtn.innerHTML = "🔇 បើកសំឡេង";
+            }
+        }
+    </script>
+
+    <!-- កូដ JavaScript សម្រាប់ Image Slider -->
+    <script>
+        let currentSlide = 0;
+        function moveSlide(direction) {
+            const wrapper = document.getElementById('sliderWrapper');
+            const totalSlides = document.querySelectorAll('.slide').length;
+            currentSlide += direction;
+
+            // ត្រលប់ទៅដើម ឬចុងវិញនៅពេលអស់រូបភាព
+            if (currentSlide < 0) {
+                currentSlide = totalSlides - 1;
+            } else if (currentSlide >= totalSlides) {
+                currentSlide = 0;
+            }
+
+            wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+        
+        // រំកិលរូបភាពដោយស្វ័យប្រវត្តិរៀងរាល់ ៥ វិនាទី
+        setInterval(() => {
+            moveSlide(1);
+        }, 5000);
+    </script>
+
+    <!-- កូដកន្ត្រកទំនិញ -->
+    <script src="cart.js"></script>
+
+    <!-- កូដប្តូរភាសាដោយស្វ័យប្រវត្តិ -->
+    <script src="lang.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ឡាន - ផ្សារអនឡាញទំនើប</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <!-- ប៊ូតុងប្តូរភាសា -->
+        <div class="lang-switcher">
+            <select class="lang-select" onchange="changeLanguage(this.value)">
+                <option value="km">🇰🇭 ខ្មែរ</option>
+                <option value="en">🇬🇧 English</option>
+                <option value="zh-CN">🇨🇳 中文</option>
+                <option value="vi">🇻🇳 Tiếng Việt</option>
+            </select>
+        </div>
+        <h1>ផ្សារអនឡាញទំនើប</h1>
+        <p>កន្លែងដែលមានលក់ទំនិញគ្រប់ប្រភេទក្នុងតម្លៃសមរម្យ</p>
+    </header>
+
+    <nav>
+        <a href="index.html">🏠 ទំព័រដើម</a>
+        <a href="cars.html" class="active">🚗 ឡាន</a>
+        <a href="motorcycles.html">🏍️ ម៉ូតូ</a>
+        <a href="phones.html">📱 ទូរស័ព្ទ</a>
+        <a href="accessories.html">⌚ សម្ភារៈផ្សេងៗ</a>
+        <a href="about.html">ℹ️ អំពីយើង</a>
+        <a href="cart.html">🛒 កន្ត្រកទំនិញ <span id="cartCount" class="cart-badge">0</span></a>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="🔍 ស្វែងរកទំនិញ..." onkeyup="searchProducts()">
+            <button type="button" onclick="searchProducts()">ស្វែងរក</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>បញ្ជីឡានលក់</h2>
+        
+        <div class="product-grid">
+            
+            <!-- ទំនិញទី១: ឡានទី១ -->
+            <div class="product-card">
+                <a href="product-detail.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://images.unsplash.com/photo-1503376712351-443ab2bc5fc4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Ford Raptor">
+                    <h3>Ford Raptor 2024</h3>
+                </a>
+                <p>ឡានស្ព័រម៉ូដែលថ្មី សាកសមសម្រាប់ការធ្វើដំណើរផ្លូវឆ្ងាយ។</p>
+                <div class="price">$55,000</div>
+                <button class="buy-btn" onclick="addToCart('Ford Raptor 2024', 55000)">🛒 បញ្ជាទិញឥឡូវនេះ</button>
+            </div>
+
+            <!-- ទំនិញទី២: ឡានទី២ -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Toyota Prius">
+                <h3>Toyota Prius 2023</h3>
+                <p>សន្សំសំចៃសាំង ងាយស្រួលបើកបរក្នុងទីក្រុង។</p>
+                <div class="price">$35,000</div>
+                <button class="buy-btn" onclick="addToCart('Toyota Prius 2023', 35000)">🛒 បញ្ជាទិញឥឡូវនេះ</button>
+            </div>
+
+            <!-- ទំនិញទី៣: ឡានទី៣ -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Lexus RX 350">
+                <h3>Lexus RX 350</h3>
+                <p>ប្រណិត ធំទូលាយ និងមានផាសុកភាពខ្ពស់។</p>
+                <div class="price">$65,000</div>
+                <button class="buy-btn" onclick="addToCart('Lexus RX 350', 65000)">🛒 បញ្ជាទិញឥឡូវនេះ</button>
+            </div>
+
+        </div>
+        
+        <!-- សារនៅពេលរកមិនឃើញទំនិញ -->
+        <p id="noResultMessage" class="no-result" style="display: none;">មិនមានទំនិញដែលអ្នកស្វែងរកទេ</p>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 ផ្សារអនឡាញទំនើប. រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+    </footer>
+
+    <!-- កូដ JavaScript សម្រាប់ស្វែងរកទំនិញ -->
+    <script>
+        function searchProducts() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let productCards = document.querySelectorAll('.product-card');
+            let hasResult = false;
+            let noResultMessage = document.getElementById('noResultMessage');
+
+            productCards.forEach(card => {
+                let productName = card.querySelector('h3').textContent.toLowerCase();
+                
+                if (productName.includes(input)) {
+                    card.style.display = "";
+                    hasResult = true; // សម្គាល់ថារកឃើញយ៉ាងហោចណាស់មួយ
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            // បង្ហាញ ឬ លាក់សាររកមិនឃើញ
+            if (hasResult) {
+                noResultMessage.style.display = "none";
+            } else {
+                noResultMessage.style.display = "block";
+            }
+        }
+    </script>
+
+    <!-- កូដកន្ត្រកទំនិញ -->
+    <script src="cart.js"></script>
+
+    <!-- កូដប្តូរភាសាដោយស្វ័យប្រវត្តិ -->
+    <script src="lang.js"></script>
+</body>
+</html>

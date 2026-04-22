@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>កន្ត្រកទំនិញ - ផ្សារអនឡាញទំនើប</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <!-- ប៊ូតុងប្តូរភាសា -->
+        <div class="lang-switcher">
+            <select class="lang-select" onchange="changeLanguage(this.value)">
+                <option value="km">🇰🇭 ខ្មែរ</option>
+                <option value="en">🇬🇧 English</option>
+                <option value="zh-CN">🇨🇳 中文</option>
+                <option value="vi">🇻🇳 Tiếng Việt</option>
+            </select>
+        </div>
+        <h1>ផ្សារអនឡាញទំនើប</h1>
+        <p>កន្លែងដែលមានលក់ទំនិញគ្រប់ប្រភេទក្នុងតម្លៃសមរម្យ</p>
+    </header>
+
+    <nav>
+        <a href="index.html">🏠 ទំព័រដើម</a>
+        <a href="cars.html">🚗 ឡាន</a>
+        <a href="motorcycles.html">🏍️ ម៉ូតូ</a>
+        <a href="phones.html">📱 ទូរស័ព្ទ</a>
+        <a href="accessories.html">⌚ សម្ភារៈផ្សេងៗ</a>
+        <a href="about.html">ℹ️ អំពីយើង</a>
+        <a href="cart.html" class="active">🛒 កន្ត្រកទំនិញ <span id="cartCount" class="cart-badge">0</span></a>
+    </nav>
+
+    <div class="container">
+        <h2>កន្ត្រកទំនិញរបស់អ្នក</h2>
+        
+        <div class="cart-container">
+            <table class="cart-table" id="cartTable">
+                <thead>
+                    <tr>
+                        <th>ល.រ</th>
+                        <th>ឈ្មោះទំនិញ</th>
+                        <th>តម្លៃ</th>
+                        <th>សកម្មភាព</th>
+                    </tr>
+                </thead>
+                <tbody id="cartBody">
+                    <!-- ទិន្នន័យទំនិញនឹងត្រូវបញ្ចូលនៅទីនេះដោយ JavaScript -->
+                </tbody>
+            </table>
+            
+            <!-- សារបង្ហាញនៅពេលកន្ត្រកទទេ -->
+            <div id="emptyCartMessage" class="no-result" style="display: none;">មិនមានទំនិញក្នុងកន្ត្រកទេ</div>
+            
+            <!-- ផ្នែកបង្ហាញតម្លៃសរុប -->
+            <div class="cart-total" id="cartTotalContainer">
+                សរុប: $<span id="cartTotalPrice">0</span>
+            </div>
+            
+            <div style="overflow: hidden;" id="cartActions">
+                <button class="clear-cart-btn" onclick="clearCart()">🗑️ លុបទំនិញទាំងអស់</button>
+                <button class="checkout-btn" onclick="alert('មុខងារទូទាត់ប្រាក់មិនទាន់មាននៅឡើយទេ!')">💳 ទូទាត់ប្រាក់</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 ផ្សារអនឡាញទំនើប. រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+    </footer>
+
+    <!-- កូដកន្ត្រកទំនិញគោល (សម្រាប់បង្ហាញចំនួនលើម៉ឺនុយ) -->
+    <script src="cart.js"></script>
+    
+    <!-- កូដ JavaScript សម្រាប់ទាញទិន្នន័យមកបង្ហាញក្នុងតារាង -->
+    <script>
+        function loadCartInfo() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let cartBody = document.getElementById('cartBody');
+            let cartTable = document.getElementById('cartTable');
+            let emptyCartMessage = document.getElementById('emptyCartMessage');
+            let cartTotalContainer = document.getElementById('cartTotalContainer');
+            let cartActions = document.getElementById('cartActions');
+            let cartTotalPrice = document.getElementById('cartTotalPrice');
+            
+            // ប្រសិនបើគ្មានទំនិញ លាក់តារាងហើយបង្ហាញសារជំនួសវិញ
+            if (cart.length === 0) {
+                cartTable.style.display = 'none';
+                cartTotalContainer.style.display = 'none';
+                cartActions.style.display = 'none';
+                emptyCartMessage.style.display = 'block';
+                return;
+            }
+            
+            // បើមានទំនិញ បង្ហាញតារាង
+            cartTable.style.display = 'table';
+            cartTotalContainer.style.display = 'block';
+            cartActions.style.display = 'block';
+            emptyCartMessage.style.display = 'none';
+            
+            cartBody.innerHTML = '';
+            let total = 0;
+            
+            // បញ្ចូលទំនិញទៅក្នុងតារាង និងបូកតម្លៃសរុប
+            cart.forEach((item, index) => {
+                total += item.price;
+                let tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${item.name}</td>
+                    <td>$${item.price.toLocaleString()}</td>
+                    <td><button class="remove-item-btn" onclick="removeItem(${index})">❌ លុប</button></td>
+                `;
+                cartBody.appendChild(tr);
+            });
+            
+            // បង្ហាញតម្លៃសរុប (បន្ថែមសញ្ញាក្បៀស ឧ. 55,000)
+            cartTotalPrice.innerText = total.toLocaleString();
+        }
+
+        // មុខងារសម្រាប់លុបទំនិញម្តងមួយៗចេញពីកន្ត្រក
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.splice(index, 1); // លុប ១ ធាតុចេញពី Array ត្រង់ទីតាំង index
+            localStorage.setItem('cart', JSON.stringify(cart)); // រក្សាទុកទិន្នន័យថ្មីចូល LocalStorage វិញ
+            updateCartCount(); // ធ្វើបច្ចុប្បន្នភាពចំនួនលើម៉ឺនុយ
+            loadCartInfo();    // ដំណើរការកូដបង្ហាញតារាងឡើងវិញ
+        }
+
+        // មុខងារសម្រាប់លុបទំនិញទាំងអស់ចេញពីកន្ត្រក
+        function clearCart() {
+            if(confirm('តើអ្នកពិតជាចង់លុបទំនិញទាំងអស់ចេញពីកន្ត្រកមែនទេ?')) {
+                localStorage.removeItem('cart'); // លុបទិន្នន័យពី LocalStorage
+                updateCartCount(); // ហៅពី cart.js ដើម្បីដូរចំនួនលើម៉ឺនុយ
+                loadCartInfo();    // ដំណើរការកូដបង្ហាញតារាងឡើងវិញ
+            }
+        }
+
+        // ដំណើរការមុខងារទាញទិន្នន័យនៅពេលបើកទំព័រភ្លាម
+        document.addEventListener('DOMContentLoaded', loadCartInfo);
+    </script>
+
+    <!-- កូដប្តូរភាសាដោយស្វ័យប្រវត្តិ -->
+    <script src="lang.js"></script>
+</body>
+</html>
